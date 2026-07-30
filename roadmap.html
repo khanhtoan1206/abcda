@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lộ trình học 100 ngày — Khanh Toan</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/roadmap.css">
+</head>
+<body class="rm-body">
+
+<div class="rm-mobile-bar">
+  <a href="index.html" class="brand"><span class="brand-mark">KT</span> <span id="rmMobileName">Khanh Toan</span></a>
+  <button class="icon-btn" id="rmBurger" aria-label="Menu">☰</button>
+</div>
+
+<div class="rm-shell">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="rm-sidebar" id="rmSidebar">
+    <a href="index.html" class="rm-brand">
+      <span class="brand-mark">KT</span>
+      <span class="rm-brand-text">
+        <span class="rm-brand-name" id="rmName">Khanh Toan</span>
+        <span class="rm-brand-role" id="rmRole">Data Enthusiast</span>
+      </span>
+    </a>
+
+    <nav class="rm-nav">
+      <a href="index.html#home">Trang chủ</a>
+      <a href="index.html#about">Giới thiệu</a>
+      <a href="index.html#projects">Dự án</a>
+      <a href="roadmap.html" class="active">Lộ trình học</a>
+      <a href="index.html#blog">Blog</a>
+      <a href="index.html#contact">Liên hệ</a>
+    </nav>
+
+    <div class="rm-widget">
+      <div class="rm-streak-top">
+        <div class="rm-streak-count" id="rmStreakCount">0 ngày</div>
+      </div>
+      <div class="rm-streak-sub" id="rmStreakSub">Học mỗi ngày để giữ chuỗi nhé!</div>
+      <div class="rm-week" id="rmWeek"></div>
+    </div>
+
+    <div class="rm-widget">
+      <div class="rm-widget-title">Thống kê chung</div>
+      <div class="rm-stat-row">
+        <div>
+          <div class="rm-stat-v" id="statDone">0</div>
+          <div class="rm-stat-l">Bài học đã hoàn thành</div>
+        </div>
+      </div>
+      <div class="rm-stat-row">
+        <div>
+          <div class="rm-stat-v" id="statActive">0</div>
+          <div class="rm-stat-l">Lộ trình đang học</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="rm-main">
+    <div class="rm-topbar">
+      <div>
+        <h1>Lộ trình học <span class="gradient-text">100 ngày</span></h1>
+        <p>Chọn một hướng đi và bắt đầu hành trình phát triển bản thân mỗi ngày.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="rmShareBtn">↗ Chia sẻ lộ trình</button>
+    </div>
+
+    <div class="rm-content-grid">
+      <div>
+        <div class="rm-path-cards" id="rmPathCards"></div>
+
+        <div class="rm-panel" id="rmPanel">
+          <div class="rm-panel-head">
+            <div class="rm-panel-icon" id="rmPanelIcon"></div>
+            <h3 id="rmPanelTitle">Roadmap</h3>
+          </div>
+
+          <div class="rm-stepper" id="rmStepper"></div>
+
+          <div class="rm-split">
+            <div class="rm-day-list" id="rmDayList"></div>
+            <div class="rm-detail" id="rmDetail"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="rm-side-col">
+        <div class="rm-widget">
+          <div class="rm-widget-title">Tiến độ tổng thể</div>
+          <div class="rm-donut-wrap" id="rmDonutWrap"></div>
+          <div class="rm-legend" id="rmLegend"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/roadmap.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khanh Toan — Data Engineer Portfolio</title>
+<meta name="description" content="Portfolio cá nhân của Đặng Khánh Toàn — Data Engineer & Full-stack Developer. Dự án nổi bật: nền tảng quản lý xem phim, giám sát camera bằng AI, đặt lịch khám bệnh trực tuyến và ứng dụng chat mã hoá đầu-cuối.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lock">
+
+<div class="bg-noise"></div>
+
+<!-- ================= LOADER ================= -->
+<div id="loader">
+  <div class="loader-orbit">
+    <div class="loader-ring r1"></div>
+    <div class="loader-ring r2"></div>
+    <div class="loader-avatar"><img id="loaderAvatar" src="assets/avatar.jpg" alt="avatar" onerror="this.style.display='none'"></div>
+    <div class="loader-dot d1"></div>
+    <div class="loader-dot d2"></div>
+    <div class="loader-dot d3"></div>
+  </div>
+  <div class="loader-text">
+    <div class="loader-greeting" id="loaderGreeting"><span class="cursor"></span></div>
+    <div class="loader-sub">ĐANG TẢI DỮ LIỆU HỒ SƠ...</div>
+    <div class="loader-bar"><div class="loader-bar-fill" id="loaderBar"></div></div>
+  </div>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <span class="brand-mark">KT</span>
+      <span id="navName">Khanh Toan</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#learning">Lộ trình học</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" id="cvBtn" href="#" target="_blank">Download CV</a>
+      <button class="icon-btn burger" id="burgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-kicker">● ĐANG MỞ CƠ HỘI THỰC TẬP / INTERNSHIP</div>
+      <h1>Hi, I'm <span class="gradient-text" id="heroName">Đặng Khánh Toàn</span></h1>
+      <div class="role mono" id="heroRole">Data Engineer · Data Analyst · Data Science</div>
+      <p class="tagline" id="heroTagline"></p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">Xem dự án của tôi</a>
+        <a href="#contact" class="btn btn-outline">Liên hệ với tôi</a>
+      </div>
+      <div class="hero-socials" id="heroSocials"></div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="orbit-wrap">
+        <div class="orbit-ring big"></div>
+        <div class="orbit-ring mid"></div>
+        <div class="orbit-photo"><img id="heroAvatar" src="assets/avatar.jpg" alt="Avatar" onerror="this.style.display='none'"></div>
+        <div class="orbit-chip c1" title="Database">DB</div>
+        <div class="orbit-chip c2" title="Analytics">Δ</div>
+        <div class="orbit-chip c3" title="Code">⌘</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stat-strip reveal" id="statStrip"></div>
+    <div class="ticker"><span class="live-dot"></span><span id="tickerText">status: online · sẵn sàng nhận việc thực tập · cập nhật dự án mỗi ngày</span></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="eyebrow">About Me</div>
+    <div class="section-head"><h2>Giới thiệu <span class="gradient-text">bản thân</span></h2></div>
+
+    <div class="about-grid">
+      <div class="info-list reveal" id="infoList"></div>
+      <div>
+        <h3 style="font-size:16px;margin-bottom:14px;">Điều tôi đam mê</h3>
+        <div class="passion-grid" id="passionGrid"></div>
+      </div>
+    </div>
+
+    <div class="journey">
+      <h3 style="font-size:18px;margin-bottom:24px;">Hành trình của tôi</h3>
+      <div class="journey-track" id="journeyTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="projects">
+  <div class="container">
+    <div class="eyebrow">My Work</div>
+    <div class="section-head"><h2>Dự án <span class="gradient-text">nổi bật</span></h2><p>Cập nhật liên tục các dự án thật mình đang xây dựng và hoàn thiện mỗi ngày.</p></div>
+    <div class="filter-row" id="filterRow"></div>
+    <div class="project-grid" id="projectGrid"></div>
+  </div>
+</section>
+
+<!-- ================= LEARNING PATHS ================= -->
+<section id="learning" class="learning">
+  <div class="container">
+    <div class="eyebrow">Growth</div>
+    <div class="section-head"><h2>Lộ trình học <span class="gradient-text">100 ngày</span></h2><p>Chọn một hướng đi để xem toàn bộ lý thuyết, thực hành và bài giảng theo từng ngày.</p></div>
+    <div class="path-grid" id="pathGrid"></div>
+  </div>
+</section>
+
+<!-- ================= BLOG ================= -->
+<section id="blog" class="blog">
+  <div class="container">
+    <div class="eyebrow">Blog</div>
+    <div class="section-head"><h2>Bài viết <span class="gradient-text">mới nhất</span></h2></div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <div class="eyebrow">Get in touch</div>
+      <div class="section-head" style="margin-bottom:24px;"><h2>Liên hệ <span class="gradient-text">với mình</span></h2><p>Có cơ hội thực tập, hợp tác dự án hay chỉ đơn giản muốn trao đổi về dữ liệu? Nhắn cho mình nhé.</p></div>
+      <div id="contactInfoList"></div>
+    </div>
+    <form class="contact-form panel" style="padding:28px;" id="contactForm">
+      <div class="field"><label>Họ và tên</label><input type="text" required placeholder="Nguyễn Văn A"></div>
+      <div class="field"><label>Email</label><input type="email" required placeholder="ban@email.com"></div>
+      <div class="field"><label>Lời nhắn</label><textarea required placeholder="Nội dung..."></textarea></div>
+      <button class="btn btn-primary" type="submit" id="contactSubmitBtn" style="align-self:flex-start;">Gửi tin nhắn</button>
+      <div class="form-status" id="formStatus"></div>
+      <p class="small-note">Tin nhắn sẽ được gửi trực tiếp đến email của mình — mình luôn cố gắng phản hồi trong vòng 24 giờ.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <p id="footerText">© 2026 Đặng Khánh Toàn. All rights reserved.</p>
+    <div class="footer-socials" id="footerSocials"></div>
+  </div>
+</footer>
+
+
+
+<!-- ================= PROJECT DETAIL MODAL ================= -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-box panel">
+    <button class="icon-btn modal-close" id="modalCloseBtn" aria-label="Đóng">✕</button>
+    <div class="modal-head">
+      <span class="project-cat" id="modalCat"></span>
+      <span class="project-status" id="modalStatus"></span>
+    </div>
+    <h3 id="modalTitle"></h3>
+    <p class="modal-desc" id="modalDesc"></p>
+    <h4 class="modal-sub">Tính năng chính</h4>
+    <ul class="feature-list modal-feature-list" id="modalFeatures"></ul>
+    <h4 class="modal-sub">Công nghệ sử dụng</h4>
+    <div class="tag-row" id="modalTags"></div>
+    <div class="modal-links" id="modalLinks"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

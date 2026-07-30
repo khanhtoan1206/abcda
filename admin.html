@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản trị nội dung — Khanh Toan Portfolio</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+<div class="bg-noise"></div>
+
+<!-- LOCK SCREEN -->
+<div class="lock-screen" id="lockScreen">
+  <div class="panel lock-box">
+    <div class="brand-mark" style="margin:0 auto 18px;">KT</div>
+    <h2>Khu vực quản trị</h2>
+    <p>Nhập mật khẩu để cập nhật nội dung portfolio.<br>Mật khẩu mặc định: <b class="mono">admin123</b></p>
+    <div class="field"><input type="password" id="pwInput" placeholder="Nhập mật khẩu..."></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" id="pwSubmit">Đăng nhập</button>
+    <p class="small-note">Mật khẩu chỉ lưu cục bộ trên trình duyệt của bạn (localStorage), không gửi lên server nào cả. Bạn có thể đổi mật khẩu trong tab "Dữ liệu" sau khi đăng nhập.</p>
+    <p class="small-note"><a href="index.html" style="color:var(--blue);">← Quay lại trang chủ</a></p>
+  </div>
+</div>
+
+<div class="admin-shell" id="adminShell" style="display:none;">
+  <aside class="admin-sidebar">
+    <div class="admin-brand"><span class="brand-mark">KT</span> Quản trị</div>
+    <button class="admin-tab active" data-tab="profile">Hồ sơ cá nhân</button>
+    <button class="admin-tab" data-tab="projects">Dự án</button>
+    <button class="admin-tab" data-tab="learning">Lộ trình học</button>
+    <button class="admin-tab" data-tab="certs">Chứng chỉ</button>
+    <button class="admin-tab" data-tab="blog">Blog</button>
+    <button class="admin-tab" data-tab="messages">Tin nhắn <span class="badge-count" id="msgBadge" style="display:none;"></span></button>
+    <button class="admin-tab" data-tab="data">Dữ liệu & Bảo mật</button>
+    <div class="divider"></div>
+    <a href="index.html" class="admin-tab back-link" style="margin-top:0;">← Xem trang chủ</a>
+  </aside>
+
+  <main class="admin-main">
+
+    <!-- PROFILE -->
+    <section class="admin-panel active" id="tab-profile">
+      <div class="admin-header"><div><h1>Hồ sơ cá nhân</h1><p>Thông tin hiển thị ở phần Hero và About.</p></div><button class="btn btn-primary btn-sm" data-save="profile">Lưu thay đổi</button></div>
+
+      <div class="avatar-upload">
+        <div class="avatar-preview"><img id="avatarPreview" src="" alt=""></div>
+        <div>
+          <input type="file" id="avatarFile" accept="image/*">
+          <p class="small-note" style="margin-top:8px;">Ảnh sẽ được lưu trực tiếp trong trình duyệt (base64). Nên dùng ảnh vuông, dưới 1MB.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field"><label>Họ và tên đầy đủ</label><input id="p_fullName"></div>
+        <div class="field"><label>Tên hiển thị (ngắn)</label><input id="p_displayName"></div>
+        <div class="field full"><label>Vai trò / chức danh</label><input id="p_role"></div>
+        <div class="field full"><label>Giới thiệu ngắn (tagline)</label><textarea id="p_tagline"></textarea></div>
+        <div class="field"><label>Ngày sinh</label><input id="p_dob"></div>
+        <div class="field"><label>Địa điểm</label><input id="p_location"></div>
+        <div class="field"><label>Trường học</label><input id="p_school"></div>
+        <div class="field"><label>Chuyên ngành</label><input id="p_major"></div>
+        <div class="field"><label>Email</label><input id="p_email"></div>
+        <div class="field"><label>Số điện thoại</label><input id="p_phone"></div>
+        <div class="field"><label>GitHub</label><input id="p_github"></div>
+        <div class="field"><label>LinkedIn</label><input id="p_linkedin"></div>
+        <div class="field"><label>Facebook</label><input id="p_facebook"></div>
+        <div class="field"><label>Instagram</label><input id="p_instagram"></div>
+      </div>
+
+      <h3 style="font-size:15px;margin:26px 0 14px;">Nhận tin nhắn liên hệ qua email thật</h3>
+      <div class="panel" style="padding:18px 20px;margin-bottom:10px;">
+        <p class="small-note" style="margin:0 0 12px;">
+          Mặc định, tin nhắn từ form Liên hệ chỉ lưu trong trình duyệt này (chỉ bạn xem được ở tab "Tin nhắn").
+          Để nhận email thật từ mọi người gửi — kể cả từ máy/trình duyệt khác — hãy tạo 1 form miễn phí tại
+          <a href="https://formspree.io" target="_blank" rel="noopener" style="color:var(--blue);">formspree.io</a>,
+          copy "Form Endpoint" (dạng <span class="mono">https://formspree.io/f/xxxxxxxx</span>) rồi dán vào ô bên dưới.
+        </p>
+        <div class="field"><label>Formspree Form Endpoint (không bắt buộc)</label><input id="p_formEndpoint" placeholder="https://formspree.io/f/xxxxxxxx"></div>
+      </div>
+
+      <h3 style="font-size:15px;margin:26px 0 14px;">CV (file PDF tải lên & cho tải xuống)</h3>
+      <div class="panel" style="padding:18px 20px;margin-bottom:10px;">
+        <div class="field"><label>Tải lên file CV (.pdf)</label><input type="file" id="p_cvFile" accept="application/pdf"></div>
+        <p class="small-note" id="cvCurrentInfo" style="margin:0 0 12px;">Chưa có file CV nào được tải lên.</p>
+        <div class="field"><label>Hoặc dùng link ngoài thay thế (Google Drive/Dropbox...) — chỉ dùng khi không upload file ở trên</label><input id="p_cvUrl"></div>
+      </div>
+
+      <h3 style="font-size:15px;margin:26px 0 14px;">Thống kê nhanh (hiển thị dưới Hero)</h3>
+      <div class="form-grid" id="statsFields"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="admin-panel" id="tab-projects">
+      <div class="admin-header"><div><h1>Dự án</h1><p>Thêm dự án thật của bạn — cập nhật bất cứ lúc nào, trang chủ sẽ tự đồng bộ.</p></div><button class="btn btn-primary btn-sm" id="addProjectBtn">+ Thêm dự án</button></div>
+      <div id="projectForm" style="display:none;" class="panel" ></div>
+      <div id="projectList"></div>
+    </section>
+
+    <!-- LEARNING PATHS (Data Analyst / Data Engineer / Data Scientist) -->
+    <section class="admin-panel" id="tab-learning">
+      <div class="admin-header"><div><h1>Lộ trình học 100 ngày</h1><p>Quản lý bài giảng (lý thuyết, thực hành, video) cho từng hướng đi.</p></div></div>
+
+      <div class="path-tab-row" id="pathTabRow"></div>
+
+      <div class="admin-header" style="margin-top:20px;">
+        <div><h3 style="font-size:15px;">Danh sách bài giảng</h3><p style="font-size:12.5px;">Mỗi bài ứng với 1 ngày trong lộ trình 100 ngày.</p></div>
+        <button class="btn btn-primary btn-sm" id="addLessonBtn">+ Thêm bài giảng</button>
+      </div>
+      <div id="lessonForm" style="display:none;" class="panel"></div>
+      <div id="lessonListAdmin"></div>
+    </section>
+
+    <!-- CERTS -->
+    <section class="admin-panel" id="tab-certs">
+      <div class="admin-header"><div><h1>Chứng chỉ</h1><p>Các chứng chỉ đã đạt được.</p></div><button class="btn btn-primary btn-sm" id="addCertBtn">+ Thêm chứng chỉ</button></div>
+      <div id="certForm" style="display:none;" class="panel"></div>
+      <div id="certList"></div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="admin-panel" id="tab-blog">
+      <div class="admin-header"><div><h1>Blog</h1><p>Bài viết chia sẻ kiến thức, nhật ký học tập dài.</p></div><button class="btn btn-primary btn-sm" id="addBlogBtn">+ Thêm bài viết</button></div>
+      <div id="blogForm" style="display:none;" class="panel"></div>
+      <div id="blogListAdmin"></div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="admin-panel" id="tab-messages">
+      <div class="admin-header"><div><h1>Tin nhắn liên hệ</h1><p>Các tin nhắn mọi người gửi từ form Liên hệ ở trang chủ.</p></div><button class="btn btn-outline btn-sm" id="clearReadBtn">Xoá tin đã đọc</button></div>
+      <div class="endpoint-callout" id="endpointCallout"></div>
+      <div id="messageListAdmin"></div>
+    </section>
+
+    <!-- DATA / SECURITY -->
+    <section class="admin-panel" id="tab-data">
+      <div class="admin-header"><div><h1>Dữ liệu & Bảo mật</h1><p>Sao lưu, khôi phục và quản lý mật khẩu quản trị.</p></div></div>
+
+      <div class="panel" style="padding:22px;margin-bottom:18px;">
+        <h4 style="font-size:14.5px;margin-bottom:8px;">Đổi mật khẩu quản trị</h4>
+        <p class="small-note" style="margin-bottom:14px;">Mật khẩu lưu cục bộ trong trình duyệt này.</p>
+        <div class="field" style="max-width:320px;"><input type="password" id="newPwInput" placeholder="Mật khẩu mới"></div>
+        <button class="btn btn-outline btn-sm" id="changePwBtn">Cập nhật mật khẩu</button>
+      </div>
+
+      <div class="panel" style="padding:22px;">
+        <h4 style="font-size:14.5px;margin-bottom:8px;">Sao lưu / Khôi phục dữ liệu</h4>
+        <p class="small-note" style="margin-bottom:14px;">
+          Dữ liệu chỉ lưu trong trình duyệt hiện tại. Hãy <b>Xuất file JSON</b> thường xuyên để sao lưu,
+          hoặc <b>Nhập file JSON</b> khi chuyển sang máy khác / đưa lên hosting thật.
+        </p>
+        <div class="data-actions">
+          <button class="btn btn-outline btn-sm" id="exportBtn">Xuất dữ liệu (JSON)</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">Nhập dữ liệu (JSON)<input type="file" id="importFile" accept="application/json" style="display:none;"></label>
+          <button class="btn btn-outline btn-sm" id="resetBtn" style="color:#ff6b6b;">Khôi phục mặc định</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
